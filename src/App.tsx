@@ -5,9 +5,12 @@ import mannequinPresent from "./assets/web/mannequin-present.webp";
 import logoNavy from "./assets/web/logo-wordmark-navy.webp";
 import logoCream from "./assets/web/logo-wordmark-cream.webp";
 import logoTagline from "./assets/web/logo-tagline-cream.webp";
+import teamPhoto from "./assets/web/team.jpg";
+import partnerInnov8 from "./assets/web/partner-innov8.png";
+import partnerPolyIbadan from "./assets/web/partner-poly-ibadan.jpg";
 import "./App.css";
 
-const CONTACT_EMAIL = "hello@rexise.com";
+const CONTACT_EMAIL = "isahaminu2016@gmail.com";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const NAV_LINKS = [
@@ -15,6 +18,13 @@ const NAV_LINKS = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#sustainability", label: "Sustainability" },
   { href: "#audience", label: "Who it's for" },
+  { href: "#team", label: "Team" },
+  { href: "#partners", label: "Partners" },
+];
+
+const PARTNERS = [
+  { name: "Innov8", logo: partnerInnov8, width: 480, height: 334 },
+  { name: "The Polytechnic, Ibadan", logo: partnerPolyIbadan, width: 210, height: 148 },
 ];
 
 /* ---------- Icons ---------- */
@@ -472,6 +482,57 @@ function Audience() {
   );
 }
 
+function Team() {
+  return (
+    <section className="section section-dark" id="team">
+      <div className="container">
+        <div className="section-header reveal">
+          <p className="eyebrow">Our team</p>
+          <h2>The people behind Rexise.</h2>
+        </div>
+
+        <figure className="team-photo reveal">
+          <img
+            src={teamPhoto}
+            alt="The three members of the Rexise team standing together in matching purple shirts"
+            width="2000"
+            height="1333"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function Partners() {
+  return (
+    <section className="section" id="partners">
+      <div className="container">
+        <div className="section-header reveal">
+          <p className="eyebrow">Our partners</p>
+          <h2>Supported by people who believe in better.</h2>
+        </div>
+
+        <ul className="partner-grid">
+          {PARTNERS.map((partner) => (
+            <li className="partner-card reveal" key={partner.name}>
+              <img
+                src={partner.logo}
+                alt={`${partner.name} logo`}
+                width={partner.width}
+                height={partner.height}
+                loading="lazy"
+              />
+              <span>{partner.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -494,9 +555,9 @@ function Contact() {
             Interested in Rexise for your studio, school or store? Tell us a
             little about what you need and we'll get back to you.
           </p>
-          <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
+          {/* <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
             {CONTACT_EMAIL}
-          </a>
+          </a> */}
         </div>
 
         <form className="contact-form reveal" onSubmit={handleSubmit}>
@@ -585,6 +646,8 @@ export default function App() {
         <HowItWorks />
         <Sustainability />
         <Audience />
+        <Team />
+        <Partners />
         <Contact />
       </main>
       <Footer />
