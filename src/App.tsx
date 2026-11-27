@@ -11,7 +11,7 @@ import partnerPolyIbadan from "./assets/web/partner-poly-ibadan.jpg";
 import "./App.css";
 import partnerTetfund from "./assets/web/tetfund.png";
 
-const CONTACT_EMAIL = "isahaminu2016@gmail.com";
+const CONTACT_EMAIL = "rexise.ng2026@gmail.com";
 const CURRENT_YEAR = new Date().getFullYear();
 
 const NAV_LINKS = [
