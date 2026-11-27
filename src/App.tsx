@@ -9,6 +9,7 @@ import teamPhoto from "./assets/web/team.jpg";
 import partnerInnov8 from "./assets/web/partner-innov8.png";
 import partnerPolyIbadan from "./assets/web/partner-poly-ibadan.jpg";
 import "./App.css";
+import partnerTetfund from "./assets/web/tetfund.png";
 
 const CONTACT_EMAIL = "isahaminu2016@gmail.com";
 const CURRENT_YEAR = new Date().getFullYear();
@@ -23,6 +24,7 @@ const NAV_LINKS = [
 ];
 
 const PARTNERS = [
+  { name: "Tetfund", logo: partnerTetfund, width: 210, height: 148 },
   { name: "Innov8", logo: partnerInnov8, width: 480, height: 334 },
   { name: "The Polytechnic, Ibadan", logo: partnerPolyIbadan, width: 210, height: 148 },
 ];
@@ -555,9 +557,6 @@ function Contact() {
             Interested in Rexise for your studio, school or store? Tell us a
             little about what you need and we'll get back to you.
           </p>
-          {/* <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a> */}
         </div>
 
         <form className="contact-form reveal" onSubmit={handleSubmit}>
